@@ -67,6 +67,99 @@ class ItemMatcherTest {
         assertTrue(matches.isEmpty())
     }
 
+    @Test
+    fun excludesLostToLostAndFoundToFoundComparisons() {
+        val lostCandidate = item(
+            id = "lost-1",
+            name = "iPhone 14",
+            type = ItemType.LOST,
+            status = ItemStatus.LOST,
+            category = ItemCategory.ELECTRONICS,
+            location = "Library",
+            date = "11/02/2026",
+            description = "Black iPhone 14"
+        )
+
+        val foundCandidate = item(
+            id = "found-1",
+            name = "iPhone 14",
+            type = ItemType.FOUND,
+            status = ItemStatus.FOUND,
+            category = ItemCategory.ELECTRONICS,
+            location = "Library",
+            date = "11/02/2026",
+            description = "Black iPhone 14"
+        )
+
+        // Querying with LOST item should match FOUND candidate, but NOT another LOST candidate
+        val matchesForLost = ItemMatcher.findMatches(
+            name = "iPhone 14",
+            category = ItemCategory.ELECTRONICS,
+            location = "Library",
+            date = "11/02/2026",
+            description = "Black iPhone 14",
+            type = ItemType.LOST,
+            candidates = listOf(lostCandidate, foundCandidate)
+        )
+
+        assertEquals(1, matchesForLost.size)
+        assertEquals("found-1", matchesForLost.first().item.id)
+    }
+
+    @Test
+    fun handlesColorBrandAndPartialWordingEvidence() {
+        val itemFound = item(
+            id = "found-iphone",
+            name = "Apple iPhone",
+            type = ItemType.FOUND,
+            status = ItemStatus.FOUND,
+            category = ItemCategory.ELECTRONICS,
+            location = "Cafeteria",
+            date = "Nov 2, 2026",
+            description = "Space black iPhone with case"
+        )
+
+        val matches = ItemMatcher.findMatches(
+            name = "iPhone 14",
+            category = ItemCategory.ELECTRONICS,
+            location = "Cafeteria",
+            date = "Nov 3, 2026",
+            description = "Black iphone phone",
+            type = ItemType.LOST,
+            candidates = listOf(itemFound)
+        )
+
+        assertTrue(matches.isNotEmpty())
+        assertTrue(matches.first().score >= 65)
+        assertTrue(matches.first().reasons.contains("Matching brand/color identifying details"))
+    }
+
+    @Test
+    fun handlesMissingOptionalFieldsAndEmptyDescriptionsGracefully() {
+        val minimalItem = item(
+            id = "minimal",
+            name = "Keys",
+            type = ItemType.FOUND,
+            status = ItemStatus.FOUND,
+            category = ItemCategory.KEYS,
+            location = "Main Entrance",
+            date = "",
+            description = ""
+        )
+
+        val matches = ItemMatcher.findMatches(
+            name = "Keys",
+            category = ItemCategory.KEYS,
+            location = "Main Entrance",
+            date = "",
+            description = "",
+            type = ItemType.LOST,
+            candidates = listOf(minimalItem)
+        )
+
+        assertTrue(matches.isNotEmpty())
+    }
+
     private fun item(
         id: String,
         name: String,

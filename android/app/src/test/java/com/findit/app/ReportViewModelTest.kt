@@ -110,6 +110,7 @@ class ReportViewModelTest {
     @Test
     fun reportItem_uploadsPhotoAndStoresReturnedUrl() = runTest {
         (fakeRepository as FakeItemRepository).uploadedImageUrl = "https://res.cloudinary.com/test/item.jpg"
+        val mockUri = org.mockito.Mockito.mock(Uri::class.java)
 
         viewModel.reportItem(
             name = "Test Wallet",
@@ -121,7 +122,7 @@ class ReportViewModelTest {
             type = ItemType.LOST,
             reportedBy = "Alex Rivera",
             reportedById = "alex@school.edu",
-            imageUri = Uri.parse("content://images/wallet")
+            imageUri = mockUri
         )
 
         testDispatcher.scheduler.advanceUntilIdle()

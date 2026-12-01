@@ -42,6 +42,7 @@ color green_500
 color green_600
 color green_700
 color green_800
+color ic_launcher_background
 color red_100
 color red_200
 color red_400
@@ -83,6 +84,7 @@ drawable ic_check
 drawable ic_close
 drawable ic_document
 drawable ic_email
+drawable ic_findit
 drawable ic_google
 drawable ic_home
 drawable ic_launcher_background
@@ -354,6 +356,8 @@ layout layout_meta_row
 layout layout_profile_menu_item
 layout layout_profile_stats
 mipmap ic_launcher
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
 navigation nav_graph
 string add_photo
 string app_name
