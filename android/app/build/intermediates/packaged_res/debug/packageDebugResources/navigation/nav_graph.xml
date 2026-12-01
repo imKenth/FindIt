@@ -22,6 +22,10 @@
         app:destination="@id/myReportsFragment"
         app:launchSingleTop="true" />
     <action
+        android:id="@+id/action_global_notifications"
+        app:destination="@id/notificationsFragment"
+        app:launchSingleTop="true" />
+    <action
         android:id="@+id/action_global_profile"
         app:destination="@id/profileFragment"
         app:launchSingleTop="true" />
@@ -158,6 +162,9 @@
         <action
             android:id="@+id/action_notificationsFragment_to_itemDetailsFragment"
             app:destination="@id/itemDetailsFragment" />
+        <action
+            android:id="@+id/action_notificationsFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
     </fragment>
 
     <fragment
@@ -177,7 +184,12 @@
         android:id="@+id/claimItemFragment"
         android:name="com.findit.app.presentation.claims.ClaimItemFragment"
         android:label="ClaimItemFragment"
-        tools:layout="@layout/fragment_claim_item" />
+        tools:layout="@layout/fragment_claim_item">
+        <action
+            android:id="@+id/action_claimItemFragment_to_chatFragment"
+            app:destination="@id/chatFragment"
+            app:popUpTo="@id/itemDetailsFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"
@@ -233,5 +245,21 @@
             app:popUpTo="@id/adminDashboardFragment"
             app:popUpToInclusive="true" />
     </fragment>
+
+    <fragment
+        android:id="@+id/inboxFragment"
+        android:name="com.findit.app.presentation.inbox.InboxFragment"
+        android:label="InboxFragment"
+        tools:layout="@layout/fragment_inbox">
+        <action
+            android:id="@+id/action_inboxFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.findit.app.presentation.chat.ChatFragment"
+        android:label="ChatFragment"
+        tools:layout="@layout/fragment_chat" />
 
 </navigation>

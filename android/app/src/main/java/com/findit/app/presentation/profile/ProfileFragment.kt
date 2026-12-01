@@ -71,6 +71,8 @@ class ProfileFragment : Fragment() {
 
     private var currentUserName = "User"
     private var currentUserEmail = ""
+    private var currentUserId = ""
+    private var currentUserIsAdmin = false
     private var allItemsList = emptyList<Item>()
 
     override fun onCreateView(
@@ -113,8 +115,9 @@ class ProfileFragment : Fragment() {
                         if (user != null) {
                             currentUserName = user.name
                             currentUserEmail = user.email
-                            binding.adminPanelCard.isVisible =
-                                user.email.equals(ADMIN_EMAIL, ignoreCase = true)
+                            currentUserId = user.id
+                            currentUserIsAdmin = authViewModel.isCurrentUserAdmin()
+                            binding.adminPanelCard.isVisible = currentUserIsAdmin
                             binding.profileImage.load(user.avatar) {
                                 placeholder(R.drawable.ic_profile_default)
                                 error(R.drawable.ic_profile_default)
@@ -123,6 +126,7 @@ class ProfileFragment : Fragment() {
                             binding.userEmail.text = user.email
                             updateStats()
                         } else {
+                            currentUserIsAdmin = false
                             binding.adminPanelCard.isVisible = false
                         }
                     }
@@ -140,10 +144,16 @@ class ProfileFragment : Fragment() {
 
     private fun updateStats() {
         val userItems = allItemsList.filter { item ->
-            val emailMatch = currentUserEmail.isNotBlank() && item.reportedById.equals(currentUserEmail, ignoreCase = true)
-            val legacyNameMatch = item.reportedById.isBlank() && currentUserName.isNotBlank() && currentUserName != "User" && item.reportedBy.equals(currentUserName, ignoreCase = true)
+            val uidMatch = currentUserId.isNotBlank() && item.reportedByUid == currentUserId
+            val legacyEmailMatch = item.reportedByUid.isBlank() &&
+                currentUserEmail.isNotBlank() &&
+                item.reportedById.equals(currentUserEmail, ignoreCase = true)
+            val legacyNameMatch = item.reportedById.isBlank() &&
+                currentUserName.isNotBlank() &&
+                currentUserName != "User" &&
+                item.reportedBy.equals(currentUserName, ignoreCase = true)
 
-            emailMatch || legacyNameMatch
+            uidMatch || legacyEmailMatch || legacyNameMatch
         }
 
         val activeCount = userItems.count { it.status == ItemStatus.LOST || it.status == ItemStatus.FOUND }
@@ -159,7 +169,7 @@ class ProfileFragment : Fragment() {
 
     private fun setupAdminPanel() {
         binding.adminPanelCard.setOnClickListener {
-            if (authViewModel.currentUser.value?.email.equals(ADMIN_EMAIL, ignoreCase = true)) {
+            if (currentUserIsAdmin) {
                 findNavController().navigate(R.id.action_profileFragment_to_adminDashboardFragment)
             }
         }
@@ -194,7 +204,4 @@ class ProfileFragment : Fragment() {
         _binding = null
     }
 
-    private companion object {
-        const val ADMIN_EMAIL = "admin@school.edu"
-    }
 }

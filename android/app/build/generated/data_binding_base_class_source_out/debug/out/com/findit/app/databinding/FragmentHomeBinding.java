@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
@@ -19,7 +19,7 @@ import java.lang.String;
 
 public final class FragmentHomeBinding implements ViewBinding {
   @NonNull
-  private final CoordinatorLayout rootView;
+  private final NestedScrollView rootView;
 
   @NonNull
   public final RecyclerView matchesRecyclerView;
@@ -57,7 +57,7 @@ public final class FragmentHomeBinding implements ViewBinding {
   @NonNull
   public final TextView userNameText;
 
-  private FragmentHomeBinding(@NonNull CoordinatorLayout rootView,
+  private FragmentHomeBinding(@NonNull NestedScrollView rootView,
       @NonNull RecyclerView matchesRecyclerView, @NonNull MaterialCardView notificationButton,
       @NonNull RecyclerView recentRecyclerView, @NonNull MaterialCardView reportFoundCard,
       @NonNull MaterialCardView reportLostCard, @NonNull MaterialCardView searchBar,
@@ -81,7 +81,7 @@ public final class FragmentHomeBinding implements ViewBinding {
 
   @Override
   @NonNull
-  public CoordinatorLayout getRoot() {
+  public NestedScrollView getRoot() {
     return rootView;
   }
 
@@ -178,7 +178,7 @@ public final class FragmentHomeBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentHomeBinding((CoordinatorLayout) rootView, matchesRecyclerView,
+      return new FragmentHomeBinding((NestedScrollView) rootView, matchesRecyclerView,
           notificationButton, recentRecyclerView, reportFoundCard, reportLostCard, searchBar,
           seeAllMatches, seeAllRecent, statFoundCount, statMatchesCount, statReportsCount,
           userNameText);

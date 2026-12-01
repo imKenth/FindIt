@@ -181,8 +181,13 @@
                     android:id="@+id/date_edit_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="mm/dd/yyyy"
-                    android:inputType="date" />
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/ic_calendar"
+                    android:drawableTint="@color/gray_400"
+                    android:focusable="false"
+                    android:hint="@string/select_date"
+                    android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Description -->
@@ -222,18 +227,49 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Possible matches"
+                    android:text="@string/possible_matches_title"
                     android:textColor="@color/gray_900"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="These active lost reports may match your item."
+                    android:text="@string/possible_matches_subtitle"
                     android:textColor="@color/gray_500"
                     android:textSize="13sp" />
+
+                <ProgressBar
+                    android:id="@+id/match_loading"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/violet_600"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/match_state_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:textColor="@color/gray_500"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    tools:text="No possible matches yet. Add a few more details." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/match_retry_button"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/match_retry"
+                    android:textAllCaps="false"
+                    android:visibility="gone" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/matches_recycler_view"
@@ -241,7 +277,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:clipToPadding="false"
-                    android:overScrollMode="never" />
+                    android:overScrollMode="never"
+                    android:visibility="gone"
+                    tools:listitem="@layout/card_item_match" />
+
+                <TextView
+                    android:id="@+id/match_disclaimer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/match_disclaimer"
+                    android:textColor="@color/gray_400"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <!-- Photo -->

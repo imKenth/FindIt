@@ -49,7 +49,7 @@ class SplashFragment : Fragment() {
                 delay(2800)
                 val user = viewModel.currentUser.first()
                 if (user != null) {
-                    if (user.email == "admin@school.edu") {
+                    if (viewModel.isCurrentUserAdmin()) {
                         findNavController().navigate(R.id.action_splashFragment_to_adminDashboardFragment)
                     } else {
                         findNavController().navigate(R.id.action_splashFragment_to_homeFragment)

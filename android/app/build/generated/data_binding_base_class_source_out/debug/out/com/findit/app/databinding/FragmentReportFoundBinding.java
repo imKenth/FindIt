@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -49,7 +50,19 @@ public final class FragmentReportFoundBinding implements ViewBinding {
   public final TextInputEditText locationEditText;
 
   @NonNull
+  public final TextView matchDisclaimer;
+
+  @NonNull
+  public final ProgressBar matchLoading;
+
+  @NonNull
+  public final MaterialButton matchRetryButton;
+
+  @NonNull
   public final LinearLayout matchSection;
+
+  @NonNull
+  public final TextView matchStateText;
 
   @NonNull
   public final RecyclerView matchesRecyclerView;
@@ -79,7 +92,9 @@ public final class FragmentReportFoundBinding implements ViewBinding {
       @NonNull MaterialCardView backButton, @NonNull MaterialButton backToHomeButton,
       @NonNull AutoCompleteTextView categoryDropdown, @NonNull ImageView closeButton,
       @NonNull TextInputEditText dateEditText, @NonNull TextInputEditText descriptionEditText,
-      @NonNull TextInputEditText locationEditText, @NonNull LinearLayout matchSection,
+      @NonNull TextInputEditText locationEditText, @NonNull TextView matchDisclaimer,
+      @NonNull ProgressBar matchLoading, @NonNull MaterialButton matchRetryButton,
+      @NonNull LinearLayout matchSection, @NonNull TextView matchStateText,
       @NonNull RecyclerView matchesRecyclerView, @NonNull TextInputEditText nameEditText,
       @NonNull MaterialButton photoButton, @NonNull ImageView photoPreview,
       @NonNull TextView reportErrorText, @NonNull MaterialButton submitButton,
@@ -92,7 +107,11 @@ public final class FragmentReportFoundBinding implements ViewBinding {
     this.dateEditText = dateEditText;
     this.descriptionEditText = descriptionEditText;
     this.locationEditText = locationEditText;
+    this.matchDisclaimer = matchDisclaimer;
+    this.matchLoading = matchLoading;
+    this.matchRetryButton = matchRetryButton;
     this.matchSection = matchSection;
+    this.matchStateText = matchStateText;
     this.matchesRecyclerView = matchesRecyclerView;
     this.nameEditText = nameEditText;
     this.photoButton = photoButton;
@@ -172,9 +191,33 @@ public final class FragmentReportFoundBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.match_disclaimer;
+      TextView matchDisclaimer = ViewBindings.findChildViewById(rootView, id);
+      if (matchDisclaimer == null) {
+        break missingId;
+      }
+
+      id = R.id.match_loading;
+      ProgressBar matchLoading = ViewBindings.findChildViewById(rootView, id);
+      if (matchLoading == null) {
+        break missingId;
+      }
+
+      id = R.id.match_retry_button;
+      MaterialButton matchRetryButton = ViewBindings.findChildViewById(rootView, id);
+      if (matchRetryButton == null) {
+        break missingId;
+      }
+
       id = R.id.match_section;
       LinearLayout matchSection = ViewBindings.findChildViewById(rootView, id);
       if (matchSection == null) {
+        break missingId;
+      }
+
+      id = R.id.match_state_text;
+      TextView matchStateText = ViewBindings.findChildViewById(rootView, id);
+      if (matchStateText == null) {
         break missingId;
       }
 
@@ -228,8 +271,9 @@ public final class FragmentReportFoundBinding implements ViewBinding {
 
       return new FragmentReportFoundBinding((CoordinatorLayout) rootView, backButton,
           backToHomeButton, categoryDropdown, closeButton, dateEditText, descriptionEditText,
-          locationEditText, matchSection, matchesRecyclerView, nameEditText, photoButton,
-          photoPreview, reportErrorText, submitButton, successOverlay, toolbar);
+          locationEditText, matchDisclaimer, matchLoading, matchRetryButton, matchSection,
+          matchStateText, matchesRecyclerView, nameEditText, photoButton, photoPreview,
+          reportErrorText, submitButton, successOverlay, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

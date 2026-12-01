@@ -18,7 +18,9 @@ import coil.load
 import com.findit.app.R
 import com.findit.app.databinding.FragmentItemDetailsBinding
 import com.findit.app.domain.model.Item
+import com.findit.app.domain.model.ItemDates
 import com.findit.app.domain.model.ItemStatus
+import com.findit.app.domain.model.effectiveDateMillis
 import kotlinx.coroutines.launch
 
 class ItemDetailsFragment : Fragment() {
@@ -88,7 +90,9 @@ class ItemDetailsFragment : Fragment() {
 
         binding.dateMeta.metaEmoji.text = "📅"
         binding.dateMeta.metaLabel.text = "Date Reported"
-        binding.dateMeta.metaValue.text = "${item.date}${item.time?.let { " · $it" } ?: ""}"
+        val dateText = (ItemDates.formatDate(item.effectiveDateMillis()) ?: item.date)
+            .ifBlank { getString(R.string.date_not_provided) }
+        binding.dateMeta.metaValue.text = item.time?.let { "$dateText · $it" } ?: dateText
 
         binding.reporterMeta.metaEmoji.text = "👤"
         binding.reporterMeta.metaLabel.text = "Reported By"

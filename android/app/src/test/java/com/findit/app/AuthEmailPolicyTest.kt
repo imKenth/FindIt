@@ -14,9 +14,9 @@ class AuthEmailPolicyTest {
     }
 
     @Test
-    fun allowsAdminExceptionCaseInsensitively() {
-        assertTrue(AuthEmailPolicy.isAllowed("admin@school.edu"))
-        assertTrue(AuthEmailPolicy.isAllowed("ADMIN@SCHOOL.EDU"))
+    fun rejectsNonSchoolAdminStyleAddresses() {
+        assertFalse(AuthEmailPolicy.isAllowed("admin@school.edu"))
+        assertFalse(AuthEmailPolicy.isAllowed("ADMIN@SCHOOL.EDU"))
     }
 
     @Test
@@ -24,5 +24,13 @@ class AuthEmailPolicyTest {
         assertFalse(AuthEmailPolicy.isAllowed("student@example.com"))
         assertFalse(AuthEmailPolicy.isAllowed("student@sjp2cd.edu.ph.example.com"))
         assertFalse(AuthEmailPolicy.isAllowed("admin@school.edu.example.com"))
+    }
+
+    @Test
+    fun recognizesOnlyExplicitAdminClaim() {
+        assertTrue(AuthEmailPolicy.hasAdminClaim(mapOf("admin" to true)))
+        assertFalse(AuthEmailPolicy.hasAdminClaim(mapOf("admin" to false)))
+        assertFalse(AuthEmailPolicy.hasAdminClaim(mapOf("admin" to "true")))
+        assertFalse(AuthEmailPolicy.hasAdminClaim(emptyMap()))
     }
 }

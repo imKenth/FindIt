@@ -62,7 +62,7 @@ class FirebaseAuthRepositoryImpl(
                 firebaseAuth.signOut()
                 return Result.failure(IllegalArgumentException(AuthEmailPolicy.DOMAIN_ERROR))
             }
-            if (!signedInUser.isEmailVerified && !AuthEmailPolicy.isAdmin(authenticatedEmail)) {
+            if (!signedInUser.isEmailVerified) {
                 firebaseAuth.signOut()
                 return Result.failure(IllegalStateException(AuthEmailPolicy.VERIFICATION_ERROR))
             }
@@ -156,6 +156,16 @@ class FirebaseAuthRepositoryImpl(
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    override suspend fun isCurrentUserAdmin(): Boolean {
+        val user = firebaseAuth.currentUser ?: return false
+        return try {
+            val token = user.getIdToken(false).await()
+            AuthEmailPolicy.hasAdminClaim(token.claims)
+        } catch (e: Exception) {
+            false
         }
     }
 

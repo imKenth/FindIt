@@ -4,6 +4,7 @@ import android.net.Uri
 import com.findit.app.data.repository.ItemRepository
 import com.findit.app.domain.model.Item
 import com.findit.app.domain.model.ItemCategory
+import com.findit.app.domain.model.ItemDates
 import com.findit.app.domain.model.ItemStatus
 import com.findit.app.domain.model.ItemType
 import com.findit.app.presentation.report.ReportState
@@ -20,6 +21,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
+import java.time.LocalDate
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ReportViewModelTest {
@@ -38,6 +40,9 @@ class ReportViewModelTest {
         override fun getAllItems(): Flow<List<Item>> = flowOf(emptyList())
 
         override fun getItemById(id: String): Flow<Item?> = flowOf(null)
+
+        override suspend fun getMatchCandidates(type: ItemType, limit: Long): List<Item> =
+            emptyList()
 
         override suspend fun uploadItemImage(itemId: String, imageUri: Uri): String {
             imageUploadCalled = true
@@ -110,6 +115,7 @@ class ReportViewModelTest {
     @Test
     fun reportItem_uploadsPhotoAndStoresReturnedUrl() = runTest {
         (fakeRepository as FakeItemRepository).uploadedImageUrl = "https://res.cloudinary.com/test/item.jpg"
+        val mockUri = org.mockito.Mockito.mock(Uri::class.java)
 
         viewModel.reportItem(
             name = "Test Wallet",
@@ -121,7 +127,7 @@ class ReportViewModelTest {
             type = ItemType.LOST,
             reportedBy = "Alex Rivera",
             reportedById = "alex@school.edu",
-            imageUri = Uri.parse("content://images/wallet")
+            imageUri = mockUri
         )
 
         testDispatcher.scheduler.advanceUntilIdle()
@@ -131,6 +137,30 @@ class ReportViewModelTest {
             "https://res.cloudinary.com/test/item.jpg",
             (fakeRepository as FakeItemRepository).lastReportedItem?.imageUrl
         )
+        assertEquals(ReportState.Success, viewModel.reportState.value)
+    }
+
+    @Test
+    fun reportItem_storesDateTimestampAndReadableDate() = runTest {
+        val dateMillis = ItemDates.epochMillis(LocalDate.of(2026, 11, 2))
+
+        viewModel.reportItem(
+            name = "Test Wallet",
+            category = "Wallets",
+            location = "Gym",
+            date = "Nov 2, 2026",
+            time = null,
+            description = "Black leather wallet",
+            type = ItemType.LOST,
+            reportedBy = "Alex Rivera",
+            reportedById = "alex@school.edu",
+            dateMillis = dateMillis
+        )
+
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(dateMillis, (fakeRepository as FakeItemRepository).lastReportedItem?.dateMillis)
+        assertEquals("Nov 2, 2026", (fakeRepository as FakeItemRepository).lastReportedItem?.date)
         assertEquals(ReportState.Success, viewModel.reportState.value)
     }
 }

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/violet_50">
+    android:background="@color/gray_50">
 
     <!-- Header Bar -->
     <LinearLayout
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
-        android:elevation="4dp"
+        android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
@@ -26,7 +26,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
             android:src="@drawable/ic_back"
-            app:tint="@color/gray_800" />
+            app:tint="@color/gray_900" />
 
         <TextView
             android:layout_width="0dp"
@@ -57,11 +57,12 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="24dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="@color/violet_200"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -72,30 +73,31 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/outfit_semi_bold"
+                        android:fontFamily="@font/outfit_bold"
                         android:text="ITEM BEING CLAIMED"
-                        android:textColor="@color/violet_600"
-                        android:textSize="11sp" />
+                        android:textColor="@color/violet_700"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.05" />
 
                     <TextView
                         android:id="@+id/item_name_text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="@font/outfit_bold"
                         android:text="Item Name"
                         android:textColor="@color/gray_900"
-                        android:textSize="18sp" />
+                        android:textSize="20sp" />
 
                     <TextView
                         android:id="@+id/item_location_text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
                         android:fontFamily="@font/nunito_regular"
                         android:text="Location • Date"
-                        android:textColor="@color/gray_500"
-                        android:textSize="13sp" />
+                        android:textColor="@color/gray_600"
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -106,38 +108,39 @@
                 android:fontFamily="@font/outfit_bold"
                 android:text="Proof of Ownership"
                 android:textColor="@color/gray_900"
-                android:textSize="16sp" />
+                android:textSize="18sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="20dp"
                 android:fontFamily="@font/nunito_regular"
-                android:text="Provide details to verify that this item belongs to you."
-                android:textColor="@color/gray_500"
-                android:textSize="13sp" />
+                android:text="Provide accurate details to verify that this item belongs to you."
+                android:textColor="@color/gray_600"
+                android:textSize="14sp" />
 
             <!-- Reason Field -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/nunito_semi_bold"
+                android:fontFamily="@font/outfit_semi_bold"
                 android:text="Reason for Claim *"
-                android:textColor="@color/gray_700"
-                android:textSize="14sp" />
+                android:textColor="@color/gray_900"
+                android:textSize="15sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="20dp"
                 app:boxBackgroundColor="@color/white"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/violet_500"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="@color/violet_600"
+                app:boxStrokeWidth="1.5dp"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -148,29 +151,32 @@
                     android:hint="Describe how and where you lost this item"
                     android:inputType="textMultiLine"
                     android:minLines="3"
-                    android:textSize="14sp" />
+                    android:textColor="@color/gray_900"
+                    android:textColorHint="@color/gray_400"
+                    android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Date Lost Field -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/nunito_semi_bold"
+                android:fontFamily="@font/outfit_semi_bold"
                 android:text="When did you lose it? *"
-                android:textColor="@color/gray_700"
-                android:textSize="14sp" />
+                android:textColor="@color/gray_900"
+                android:textSize="15sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="20dp"
                 app:boxBackgroundColor="@color/white"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/violet_500"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="@color/violet_600"
+                app:boxStrokeWidth="1.5dp"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -180,29 +186,32 @@
                     android:fontFamily="@font/nunito_regular"
                     android:hint="e.g. Yesterday afternoon around 3 PM"
                     android:inputType="text"
-                    android:textSize="14sp" />
+                    android:textColor="@color/gray_900"
+                    android:textColorHint="@color/gray_400"
+                    android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Private Detail Field -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/nunito_semi_bold"
+                android:fontFamily="@font/outfit_semi_bold"
                 android:text="Private Identifier (Key Detail)"
-                android:textColor="@color/gray_700"
-                android:textSize="14sp" />
+                android:textColor="@color/gray_900"
+                android:textSize="15sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="16dp"
                 app:boxBackgroundColor="@color/white"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/violet_500"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="@color/violet_600"
+                app:boxStrokeWidth="1.5dp"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -213,7 +222,9 @@
                     android:hint="Unique detail only the owner knows (e.g. wallpaper picture, sticker name, serial number)"
                     android:inputType="textMultiLine"
                     android:minLines="2"
-                    android:textSize="14sp" />
+                    android:textColor="@color/gray_900"
+                    android:textColorHint="@color/gray_400"
+                    android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Error message -->
@@ -222,9 +233,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:fontFamily="@font/nunito_semi_bold"
+                android:fontFamily="@font/outfit_semi_bold"
                 android:textColor="@color/red_600"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:visibility="gone"
                 tools:text="Please fill in all required fields"
                 tools:visibility="visible" />
@@ -250,7 +261,7 @@
             android:fontFamily="@font/outfit_bold"
             android:text="Submit Claim Request"
             android:textAllCaps="false"
-            android:textSize="15sp"
+            android:textSize="16sp"
             app:cornerRadius="14dp" />
     </FrameLayout>
 
@@ -289,8 +300,8 @@
             android:fontFamily="@font/nunito_regular"
             android:gravity="center"
             android:text="Your claim request has been sent for review. You will receive a notification once verified."
-            android:textColor="@color/gray_500"
-            android:textSize="14sp" />
+            android:textColor="@color/gray_600"
+            android:textSize="15sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/back_to_home_button"
@@ -301,7 +312,7 @@
             android:fontFamily="@font/outfit_bold"
             android:text="Back to Home"
             android:textAllCaps="false"
-            android:textSize="15sp"
+            android:textSize="16sp"
             app:cornerRadius="14dp" />
     </LinearLayout>
 

@@ -40,6 +40,7 @@
     <color name="green_600">#16A34A</color>
     <color name="green_700">#15803D</color>
     <color name="green_800">#166534</color>
+    <color name="ic_launcher_background">#4C12A8</color>
     <color name="red_100">#FEE2E2</color>
     <color name="red_200">#FECACA</color>
     <color name="red_400">#F87171</color>
@@ -62,20 +63,45 @@
     <string name="app_name">FindIt</string>
     <string name="change_photo">Change photo</string>
     <string name="change_profile_photo">Change profile photo</string>
+    <string name="date_not_provided">Date not provided</string>
     <string name="default_web_client_id" translatable="false">53977777403-8nb0glpm7tgj60rta2vajg1jo94t7huq.apps.googleusercontent.com</string>
     <string name="gcm_defaultSenderId" translatable="false">53977777403</string>
     <string name="google_api_key" translatable="false">AIzaSyCzzjpBjEJQDWDWBxj0DzoPDJNUMhxo4po</string>
     <string name="google_app_id" translatable="false">1:53977777403:android:4c4ebdd34662f486661c5e</string>
     <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCzzjpBjEJQDWDWBxj0DzoPDJNUMhxo4po</string>
     <string name="google_storage_bucket" translatable="false">findit-41095.firebasestorage.app</string>
+    <string name="location_not_provided">Location not provided</string>
+    <string name="match_disclaimer">Scores rank similarity only. Always verify the item before claiming.</string>
+    <string name="match_empty">No possible matches yet. Add a few more details or try a different date.</string>
+    <string name="match_error">Could not load possible matches. Check your connection and try again.</string>
+    <string name="match_error_with_message">Could not load possible matches: %1$s</string>
+    <string name="match_item_image">Photo of %1$s</string>
+    <string name="match_item_meta">%1$s · %2$s</string>
+    <string name="match_loading">Looking for possible matches…</string>
+    <string name="match_reasons_empty">Similar report details</string>
+    <string name="match_retry">Retry</string>
+    <string name="match_score_description">Similarity score %1$d out of 100</string>
+    <string name="match_score_value">%1$d / 100</string>
+    <string name="match_view_details">View Details</string>
     <string name="nav_home">Home</string>
     <string name="nav_my_reports">My Reports</string>
+    <string name="nav_notifications">Notifications</string>
     <string name="nav_profile">Profile</string>
     <string name="nav_reports">Reports</string>
     <string name="nav_search">Search</string>
+    <string name="possible_matches_subtitle">Ranked by name, category, description, location, and date. The score shows similarity, not the probability of ownership.</string>
+    <string name="possible_matches_title">Possible matches</string>
     <string name="project_id" translatable="false">findit-41095</string>
     <string name="report_found_icon">Report found</string>
     <string name="report_lost_icon">Report lost</string>
+    <string name="report_required_fields">Please enter the item name and location.</string>
+    <string name="select_date">Select date</string>
+    <string name="select_date_found">Select date found</string>
+    <string name="select_date_lost">Select date lost</string>
+    <style name="ShapeAppearance.FindIt.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
     <style name="ShapeAppearance.FindIt.Rounded12" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>
@@ -100,12 +126,14 @@
         <item name="android:windowLightStatusBar">true</item>
 
         
-        <item name="android:windowBackground">@color/white</item>
+        <item name="android:windowBackground">@color/gray_50</item>
 
         <item name="colorSurface">@color/white</item>
         <item name="colorOnSurface">@color/gray_900</item>
-        <item name="colorSurfaceVariant">@color/gray_50</item>
+        <item name="colorSurfaceVariant">@color/violet_50</item>
         <item name="colorOnSurfaceVariant">@color/gray_500</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
 
         <item name="colorError">@color/red_500</item>
         <item name="colorOnError">@color/white</item>

@@ -1,6 +1,5 @@
 package com.findit.app.presentation.found
 
-import android.R
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,6 +8,8 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
@@ -22,13 +23,18 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
+import com.findit.app.R
 import com.findit.app.databinding.FragmentReportFoundBinding
 import com.findit.app.domain.model.ItemCategory
+import com.findit.app.domain.model.ItemDates
 import com.findit.app.domain.model.ItemType
 import com.findit.app.presentation.auth.AuthViewModel
 import com.findit.app.presentation.report.ItemMatchAdapter
+import com.findit.app.presentation.report.MatchUiState
 import com.findit.app.presentation.report.ReportState
 import com.findit.app.presentation.report.ReportViewModel
+import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 class ReportFoundFragment : Fragment() {
@@ -36,16 +42,18 @@ class ReportFoundFragment : Fragment() {
     private var _binding: FragmentReportFoundBinding? = null
     private val binding get() = _binding!!
     private var selectedImageUri: Uri? = null
+    private var selectedDateMillis: Long? = null
     private lateinit var matchesAdapter: ItemMatchAdapter
 
     private val imagePicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (_binding == null) return@registerForActivityResult
         selectedImageUri = uri
         binding.photoPreview.isVisible = uri != null
         if (uri != null) {
             binding.photoPreview.load(uri)
-            binding.photoButton.text = getString(com.findit.app.R.string.change_photo)
+            binding.photoButton.text = getString(R.string.change_photo)
         } else {
-            binding.photoButton.text = getString(com.findit.app.R.string.add_photo)
+            binding.photoButton.text = getString(R.string.add_photo)
         }
     }
 
@@ -79,9 +87,19 @@ class ReportFoundFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        selectedDateMillis = savedInstanceState
+            ?.getLong(KEY_DATE_MILLIS)
+            ?.takeIf { it > 0L }
+        selectedImageUri = savedInstanceState
+            ?.getString(KEY_IMAGE_URI)
+            ?.takeIf(String::isNotBlank)
+            ?.toUri()
+
         setupCategoryDropdown()
+        setupDatePicker()
+        restorePhotoPreview()
         setupMatching()
-        
+
         binding.backButton.setOnClickListener {
             findNavController().popBackStack()
         }
@@ -105,22 +123,58 @@ class ReportFoundFragment : Fragment() {
     }
 
     private fun setupCategoryDropdown() {
-        val categories = ItemCategory.values().map { it.name.replace("_", " ") }
-        val adapter = ArrayAdapter(requireContext(), R.layout.simple_dropdown_item_1line, categories)
+        val categories = ItemCategory.entries.map { it.name.replace("_", " ") }
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_dropdown_item_1line,
+            categories
+        )
         binding.categoryDropdown.setAdapter(adapter)
+    }
+
+    private fun setupDatePicker() {
+        if (selectedDateMillis == null) {
+            selectedDateMillis = ItemDates.todayMillis()
+        }
+        binding.dateEditText.setText(ItemDates.formatDate(selectedDateMillis))
+        binding.dateEditText.setOnClickListener { showDatePicker() }
+    }
+
+    private fun showDatePicker() {
+        if (parentFragmentManager.isStateSaved) return
+
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.select_date_found)
+            .setSelection(selectedDateMillis ?: ItemDates.todayMillis())
+            .build()
+
+        picker.addOnPositiveButtonClickListener { selection ->
+            selectedDateMillis = selection
+            binding.dateEditText.setText(ItemDates.formatDate(selection))
+            updateMatchQuery()
+        }
+        picker.show(parentFragmentManager, DATE_PICKER_TAG)
+    }
+
+    private fun restorePhotoPreview() {
+        selectedImageUri?.let { uri ->
+            binding.photoPreview.isVisible = true
+            binding.photoPreview.load(uri)
+            binding.photoButton.text = getString(R.string.change_photo)
+        }
     }
 
     private fun setupMatching() {
         matchesAdapter = ItemMatchAdapter { match ->
             findNavController().navigate(
-                com.findit.app.R.id.action_reportFoundFragment_to_itemDetailsFragment,
+                R.id.action_reportFoundFragment_to_itemDetailsFragment,
                 bundleOf("itemId" to match.item.id)
             )
         }
-        binding.matchesRecyclerView.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.matchesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.matchesRecyclerView.isNestedScrollingEnabled = false
         binding.matchesRecyclerView.adapter = matchesAdapter
+        binding.matchRetryButton.setOnClickListener { reportViewModel.retryMatches() }
 
         listOf<TextView>(
             binding.nameEditText,
@@ -142,18 +196,58 @@ class ReportFoundFragment : Fragment() {
             category = binding.categoryDropdown.text.toString(),
             location = binding.locationEditText.text.toString(),
             date = binding.dateEditText.text.toString(),
+            dateMillis = selectedDateMillis,
             description = binding.descriptionEditText.text.toString(),
-            type = ItemType.FOUND
+            type = ItemType.FOUND,
+            excludeReportedById = FirebaseAuth.getInstance().currentUser?.email
         )
     }
 
     private fun observeMatches() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                reportViewModel.matchingItems.collect { matches ->
-                    matchesAdapter.submitList(matches)
-                    binding.matchSection.isVisible = matches.isNotEmpty()
+                reportViewModel.matchState.collect { state ->
+                    renderMatchState(state)
                 }
+            }
+        }
+    }
+
+    private fun renderMatchState(state: MatchUiState) {
+        binding.matchSection.isVisible = state !is MatchUiState.Idle
+        binding.matchLoading.isVisible = state is MatchUiState.Loading
+        binding.matchesRecyclerView.isVisible = state is MatchUiState.Results
+        binding.matchDisclaimer.isVisible = state is MatchUiState.Results
+        binding.matchRetryButton.isVisible = state is MatchUiState.Error
+        binding.matchStateText.isVisible =
+            state is MatchUiState.Empty || state is MatchUiState.Error
+
+        when (state) {
+            MatchUiState.Idle -> matchesAdapter.submitList(emptyList())
+            MatchUiState.Loading -> {
+                binding.matchLoading.contentDescription = getString(R.string.match_loading)
+                matchesAdapter.submitList(emptyList())
+            }
+            MatchUiState.Empty -> {
+                binding.matchStateText.setTextColor(
+                    ContextCompat.getColor(requireContext(), R.color.gray_500)
+                )
+                binding.matchStateText.text = getString(R.string.match_empty)
+                matchesAdapter.submitList(emptyList())
+            }
+            is MatchUiState.Error -> {
+                binding.matchStateText.setTextColor(
+                    ContextCompat.getColor(requireContext(), R.color.red_600)
+                )
+                binding.matchStateText.text = if (state.message.isBlank()) {
+                    getString(R.string.match_error)
+                } else {
+                    getString(R.string.match_error_with_message, state.message)
+                }
+                matchesAdapter.submitList(emptyList())
+            }
+            is MatchUiState.Results -> {
+                matchesAdapter.submitList(state.matches)
             }
         }
     }
@@ -165,16 +259,19 @@ class ReportFoundFragment : Fragment() {
         val date = binding.dateEditText.text.toString()
         val description = binding.descriptionEditText.text.toString()
 
-        val finalCategory = category.ifBlank { "Other" }
-        val finalDate = date.ifBlank { "Today" }
-        val finalDesc = description.ifBlank { "No detailed description provided." }
-
         if (name.isBlank() || location.isBlank()) {
+            binding.reportErrorText.text = getString(R.string.report_required_fields)
+            binding.reportErrorText.isVisible = true
             return
         }
 
+        val finalCategory = category.ifBlank { "Other" }
+        val finalDesc = description.ifBlank { "No detailed description provided." }
+        val dateMillis = selectedDateMillis ?: ItemDates.parseToEpochMillis(date)
+        val finalDate = ItemDates.formatDate(dateMillis) ?: date
+
         viewLifecycleOwner.lifecycleScope.launch {
-            val firebaseUser = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+            val firebaseUser = FirebaseAuth.getInstance().currentUser
             val user = authViewModel.currentUser.value
             val userEmail = firebaseUser?.email ?: user?.email ?: "user@school.edu"
             val userName = firebaseUser?.displayName ?: user?.name ?: userEmail.substringBefore("@")
@@ -189,7 +286,8 @@ class ReportFoundFragment : Fragment() {
                 type = ItemType.FOUND,
                 reportedBy = userName,
                 reportedById = userEmail,
-                imageUri = selectedImageUri
+                imageUri = selectedImageUri,
+                dateMillis = dateMillis
             )
         }
     }
@@ -224,8 +322,20 @@ class ReportFoundFragment : Fragment() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        selectedDateMillis?.let { outState.putLong(KEY_DATE_MILLIS, it) }
+        selectedImageUri?.let { outState.putString(KEY_IMAGE_URI, it.toString()) }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        const val DATE_PICKER_TAG = "found_date_picker"
+        const val KEY_DATE_MILLIS = "found_date_millis"
+        const val KEY_IMAGE_URI = "found_image_uri"
     }
 }

@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentContainerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.findit.app.R;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -23,13 +24,18 @@ public final class ActivityMainBinding implements ViewBinding {
   public final LayoutBottomNavigationBinding bottomNavigation;
 
   @NonNull
+  public final FloatingActionButton floatingInboxFab;
+
+  @NonNull
   public final FragmentContainerView navHostFragment;
 
   private ActivityMainBinding(@NonNull ConstraintLayout rootView,
       @NonNull LayoutBottomNavigationBinding bottomNavigation,
+      @NonNull FloatingActionButton floatingInboxFab,
       @NonNull FragmentContainerView navHostFragment) {
     this.rootView = rootView;
     this.bottomNavigation = bottomNavigation;
+    this.floatingInboxFab = floatingInboxFab;
     this.navHostFragment = navHostFragment;
   }
 
@@ -67,6 +73,12 @@ public final class ActivityMainBinding implements ViewBinding {
       }
       LayoutBottomNavigationBinding binding_bottomNavigation = LayoutBottomNavigationBinding.bind(bottomNavigation);
 
+      id = R.id.floating_inbox_fab;
+      FloatingActionButton floatingInboxFab = ViewBindings.findChildViewById(rootView, id);
+      if (floatingInboxFab == null) {
+        break missingId;
+      }
+
       id = R.id.nav_host_fragment;
       FragmentContainerView navHostFragment = ViewBindings.findChildViewById(rootView, id);
       if (navHostFragment == null) {
@@ -74,7 +86,7 @@ public final class ActivityMainBinding implements ViewBinding {
       }
 
       return new ActivityMainBinding((ConstraintLayout) rootView, binding_bottomNavigation,
-          navHostFragment);
+          floatingInboxFab, navHostFragment);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
