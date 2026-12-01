@@ -10,7 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.findit.app.R;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.imageview.ShapeableImageView;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -20,25 +22,39 @@ public final class CardItemMatchBinding implements ViewBinding {
   private final MaterialCardView rootView;
 
   @NonNull
+  public final ShapeableImageView matchItemImage;
+
+  @NonNull
   public final TextView matchItemLocation;
+
+  @NonNull
+  public final TextView matchItemMeta;
 
   @NonNull
   public final TextView matchItemName;
 
   @NonNull
-  public final TextView matchItemStatus;
-
-  @NonNull
   public final TextView matchReasons;
 
+  @NonNull
+  public final TextView matchScore;
+
+  @NonNull
+  public final MaterialButton matchViewDetails;
+
   private CardItemMatchBinding(@NonNull MaterialCardView rootView,
-      @NonNull TextView matchItemLocation, @NonNull TextView matchItemName,
-      @NonNull TextView matchItemStatus, @NonNull TextView matchReasons) {
+      @NonNull ShapeableImageView matchItemImage, @NonNull TextView matchItemLocation,
+      @NonNull TextView matchItemMeta, @NonNull TextView matchItemName,
+      @NonNull TextView matchReasons, @NonNull TextView matchScore,
+      @NonNull MaterialButton matchViewDetails) {
     this.rootView = rootView;
+    this.matchItemImage = matchItemImage;
     this.matchItemLocation = matchItemLocation;
+    this.matchItemMeta = matchItemMeta;
     this.matchItemName = matchItemName;
-    this.matchItemStatus = matchItemStatus;
     this.matchReasons = matchReasons;
+    this.matchScore = matchScore;
+    this.matchViewDetails = matchViewDetails;
   }
 
   @Override
@@ -68,9 +84,21 @@ public final class CardItemMatchBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.match_item_image;
+      ShapeableImageView matchItemImage = ViewBindings.findChildViewById(rootView, id);
+      if (matchItemImage == null) {
+        break missingId;
+      }
+
       id = R.id.match_item_location;
       TextView matchItemLocation = ViewBindings.findChildViewById(rootView, id);
       if (matchItemLocation == null) {
+        break missingId;
+      }
+
+      id = R.id.match_item_meta;
+      TextView matchItemMeta = ViewBindings.findChildViewById(rootView, id);
+      if (matchItemMeta == null) {
         break missingId;
       }
 
@@ -80,20 +108,27 @@ public final class CardItemMatchBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.match_item_status;
-      TextView matchItemStatus = ViewBindings.findChildViewById(rootView, id);
-      if (matchItemStatus == null) {
-        break missingId;
-      }
-
       id = R.id.match_reasons;
       TextView matchReasons = ViewBindings.findChildViewById(rootView, id);
       if (matchReasons == null) {
         break missingId;
       }
 
-      return new CardItemMatchBinding((MaterialCardView) rootView, matchItemLocation, matchItemName,
-          matchItemStatus, matchReasons);
+      id = R.id.match_score;
+      TextView matchScore = ViewBindings.findChildViewById(rootView, id);
+      if (matchScore == null) {
+        break missingId;
+      }
+
+      id = R.id.match_view_details;
+      MaterialButton matchViewDetails = ViewBindings.findChildViewById(rootView, id);
+      if (matchViewDetails == null) {
+        break missingId;
+      }
+
+      return new CardItemMatchBinding((MaterialCardView) rootView, matchItemImage,
+          matchItemLocation, matchItemMeta, matchItemName, matchReasons, matchScore,
+          matchViewDetails);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

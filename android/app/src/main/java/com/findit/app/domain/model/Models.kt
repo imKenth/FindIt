@@ -13,12 +13,28 @@ data class Item(
     val category: ItemCategory = ItemCategory.OTHER,
     val status: ItemStatus = ItemStatus.LOST,
     val location: String = "",
+    /**
+     * Legacy free-text date. Kept for older documents and human-readable display.
+     * New reports also write [dateMillis].
+     */
     val date: String = "",
+    /**
+     * UTC start-of-day timestamp for the report date. Null on legacy documents.
+     */
+    val dateMillis: Long? = null,
     val time: String? = null,
     val description: String = "",
     val imageUrl: String = "",
     val reportedBy: String = "",
+    /**
+     * Reporter email. Kept for legacy ownership checks and display.
+     */
     val reportedById: String = "",
+    /**
+     * Firebase Auth UID of the reporter. New reports always set this; legacy
+     * documents may only have [reportedById].
+     */
+    val reportedByUid: String = "",
     val type: ItemType = ItemType.LOST
 )
 

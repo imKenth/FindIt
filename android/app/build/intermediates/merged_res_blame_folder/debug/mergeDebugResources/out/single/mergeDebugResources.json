@@ -8,16 +8,16 @@
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/drawable/bg_navigation_surface.xml"
     },
     {
-        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
-        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/mipmap-xhdpi/ic_launcher_foreground.webp"
+        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/drawable_ic_back.xml.flat",
+        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/drawable/ic_back.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/drawable_bg_badge_gray.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/drawable/bg_badge_gray.xml"
     },
     {
-        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/drawable_ic_back.xml.flat",
-        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/drawable/ic_back.xml"
+        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/mipmap-xhdpi/ic_launcher_foreground.webp"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/drawable_ic_notifications.xml.flat",
@@ -84,28 +84,28 @@
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/fragment_admin_claims_tab.xml"
     },
     {
+        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_fragment_register.xml.flat",
+        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/fragment_register.xml"
+    },
+    {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/drawable_ic_check.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/drawable/ic_check.xml"
     },
     {
-        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_fragment_register.xml.flat",
-        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/fragment_register.xml"
+        "merged": "com.findit.app-debug-57:/layout_fragment_report_lost.xml.flat",
+        "source": "com.findit.app-main-59:/layout/fragment_report_lost.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_item_notification.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/item_notification.xml"
     },
     {
-        "merged": "com.findit.app-debug-57:/layout_fragment_claim_item.xml.flat",
-        "source": "com.findit.app-main-59:/layout/fragment_claim_item.xml"
+        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_item_bottom_navigation.xml.flat",
+        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/item_bottom_navigation.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/color_filter_chip_background.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/color/filter_chip_background.xml"
-    },
-    {
-        "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_item_bottom_navigation.xml.flat",
-        "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/item_bottom_navigation.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_fragment_report_found.xml.flat",
@@ -152,12 +152,20 @@
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/fragment_admin.xml"
     },
     {
+        "merged": "com.findit.app-debug-57:/layout_fragment_report_found.xml.flat",
+        "source": "com.findit.app-main-59:/layout/fragment_report_found.xml"
+    },
+    {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_fragment_home.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/fragment_home.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_layout_profile_menu_item.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/layout_profile_menu_item.xml"
+    },
+    {
+        "merged": "com.findit.app-debug-57:/layout_card_item_match.xml.flat",
+        "source": "com.findit.app-main-59:/layout/card_item_match.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/mipmap-xxhdpi_ic_launcher.webp.flat",
@@ -346,6 +354,10 @@
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_card_item_compact.xml.flat",
         "source": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-main-59:/layout/card_item_compact.xml"
+    },
+    {
+        "merged": "com.findit.app-debug-57:/drawable_ic_calendar.xml.flat",
+        "source": "com.findit.app-main-59:/drawable/ic_calendar.xml"
     },
     {
         "merged": "/home/schawarzhase/.gradle/daemon/8.10.2/com.findit.app-debug-57:/layout_fragment_search.xml.flat",

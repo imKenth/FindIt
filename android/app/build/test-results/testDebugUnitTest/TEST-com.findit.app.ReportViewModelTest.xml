@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.findit.app.ReportViewModelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T23:55:20" hostname="schawarzhase-VivoBook-ASUSLaptop-M1403QA-M1403QA" time="0.877">
+<testsuite name="com.findit.app.ReportViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T03:43:03" hostname="schawarzhase-VivoBook-ASUSLaptop-M1403QA-M1403QA" time="0.862">
   <properties/>
-  <testcase name="reportItem_successState" classname="com.findit.app.ReportViewModelTest" time="0.125"/>
-  <testcase name="reportItem_uploadsPhotoAndStoresReturnedUrl" classname="com.findit.app.ReportViewModelTest" time="0.748"/>
-  <testcase name="reportItem_repositoryFailureSetsErrorState" classname="com.findit.app.ReportViewModelTest" time="0.003"/>
+  <testcase name="reportItem_storesDateTimestampAndReadableDate" classname="com.findit.app.ReportViewModelTest" time="0.102"/>
+  <testcase name="reportItem_successState" classname="com.findit.app.ReportViewModelTest" time="0.002"/>
+  <testcase name="reportItem_uploadsPhotoAndStoresReturnedUrl" classname="com.findit.app.ReportViewModelTest" time="0.756"/>
+  <testcase name="reportItem_repositoryFailureSetsErrorState" classname="com.findit.app.ReportViewModelTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/schawarzhase/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.12/be4984cb6fd1ef1d11f218a648889dfda44b8a15/byte-buddy-agent-1.14.12.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning

@@ -93,8 +93,7 @@ class RegisterFragment : Fragment() {
             is AuthState.Success -> {
                 binding.createAccountButton.isEnabled = true
                 viewLifecycleOwner.lifecycleScope.launch {
-                    val user = viewModel.currentUser.value
-                    if (user?.email == "admin@school.edu") {
+                    if (viewModel.isCurrentUserAdmin()) {
                         findNavController().navigate(R.id.action_registerFragment_to_adminDashboardFragment)
                     } else {
                         findNavController().navigate(R.id.action_registerFragment_to_homeFragment)
@@ -106,11 +105,7 @@ class RegisterFragment : Fragment() {
                 viewModel.resetState()
                 Toast.makeText(
                     requireContext(),
-                    if (AuthEmailPolicy.isAdmin(state.email)) {
-                        "Account created. You can sign in now."
-                    } else {
-                        AuthEmailPolicy.VERIFICATION_SENT_MESSAGE
-                    },
+                    AuthEmailPolicy.VERIFICATION_SENT_MESSAGE,
                     Toast.LENGTH_LONG
                 ).show()
                 findNavController().popBackStack()

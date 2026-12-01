@@ -147,8 +147,7 @@ class LoginFragment : Fragment() {
                 binding.signInButton.isEnabled = true
                 binding.googleSignInButton.isEnabled = true
                 viewLifecycleOwner.lifecycleScope.launch {
-                    val user = viewModel.currentUser.value
-                    if (user?.email == "admin@school.edu") {
+                    if (viewModel.isCurrentUserAdmin()) {
                         findNavController().navigate(R.id.action_loginFragment_to_adminDashboardFragment)
                     } else {
                         findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
@@ -164,11 +163,7 @@ class LoginFragment : Fragment() {
             is AuthState.VerificationEmailSent -> {
                 binding.signInButton.isEnabled = true
                 binding.googleSignInButton.isEnabled = true
-                binding.errorText.text = if (AuthEmailPolicy.isAdmin(state.email)) {
-                    "Account created. You can sign in now."
-                } else {
-                    AuthEmailPolicy.VERIFICATION_SENT_MESSAGE
-                }
+                binding.errorText.text = AuthEmailPolicy.VERIFICATION_SENT_MESSAGE
                 binding.errorText.isVisible = true
             }
             is AuthState.Idle -> {

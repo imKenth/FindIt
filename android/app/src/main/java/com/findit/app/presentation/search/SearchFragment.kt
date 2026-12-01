@@ -28,6 +28,7 @@ import com.google.android.material.chip.Chip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -177,6 +178,7 @@ class SearchFragment : Fragment() {
         val source = indexedItems
         searchJob?.cancel()
         searchJob = viewLifecycleOwner.lifecycleScope.launch {
+            delay(SEARCH_DEBOUNCE_MS)
             val results = withContext(Dispatchers.Default) {
                 buildList {
                     for ((index, entry) in source.withIndex()) {
@@ -203,5 +205,9 @@ class SearchFragment : Fragment() {
         searchJob = null
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        const val SEARCH_DEBOUNCE_MS = 250L
     }
 }

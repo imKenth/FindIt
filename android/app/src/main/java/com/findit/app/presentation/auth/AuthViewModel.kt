@@ -89,6 +89,8 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
+    suspend fun isCurrentUserAdmin(): Boolean = repository.isCurrentUserAdmin()
+
     fun signOut() {
         viewModelScope.launch {
             repository.signOut()
