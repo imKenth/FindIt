@@ -3135,6 +3135,8 @@ drawable bg_badge_gray
 drawable bg_badge_green
 drawable bg_badge_red
 drawable bg_badge_violet
+drawable bg_bubble_received
+drawable bg_bubble_sent
 drawable bg_circle_violet_500
 drawable bg_circle_violet_600
 drawable bg_circle_violet_800
@@ -3368,6 +3370,7 @@ id action_bar_root
 id action_bar_spinner
 id action_bar_subtitle
 id action_bar_title
+id action_claimItemFragment_to_chatFragment
 id action_container
 id action_context_bar
 id action_divider
@@ -3383,6 +3386,7 @@ id action_homeFragment_to_profileFragment
 id action_homeFragment_to_reportTypeFragment
 id action_homeFragment_to_searchFragment
 id action_image
+id action_inboxFragment_to_chatFragment
 id action_itemDetailsFragment_to_claimItemFragment
 id action_layout
 id action_loginFragment_to_adminDashboardFragment
@@ -3396,6 +3400,7 @@ id action_mode_close_button
 id action_myReportsFragment_to_claimStatusFragment
 id action_myReportsFragment_to_itemDetailsFragment
 id action_myReportsFragment_to_reportTypeFragment
+id action_notificationsFragment_to_chatFragment
 id action_notificationsFragment_to_itemDetailsFragment
 id action_profileFragment_to_adminDashboardFragment
 id action_profileFragment_to_loginFragment
@@ -3464,6 +3469,7 @@ id browser_actions_menu_item_icon
 id browser_actions_menu_item_text
 id browser_actions_menu_items
 id browser_actions_menu_view
+id bubble_container
 id buttonPanel
 id button_container
 id cache_measures
@@ -3482,6 +3488,9 @@ id center_vertical
 id chain
 id chain2
 id chains
+id chatFragment
+id chat_subtitle
+id chat_title
 id checkbox
 id checked
 id chip_all
@@ -3518,6 +3527,7 @@ id content
 id contentPanel
 id contiguous
 id continuousVelocity
+id conversations_recycler_view
 id coordinator
 id cos
 id counterclockwise
@@ -3535,6 +3545,7 @@ id date_meta
 id date_picker_actions
 id decelerate
 id decelerateAndComplete
+id decision_bar
 id decor_content_parent
 id default_activity_button
 id delete_button
@@ -3603,6 +3614,7 @@ id fitXY
 id fixed
 id flip
 id floating
+id floating_inbox_fab
 id forever
 id forgot_password_button
 id found_type_card
@@ -3639,6 +3651,7 @@ id ignore
 id ignoreRequest
 id image
 id immediateStop
+id inboxFragment
 id included
 id indeterminate
 id info
@@ -3657,11 +3670,13 @@ id item_location_text
 id item_name
 id item_name_text
 id item_reporter_date
+id item_title
 id item_touch_helper_previous_elevation
 id item_type_label
 id jumpToEnd
 id jumpToStart
 id labeled
+id last_message_text
 id layout
 id left
 id leftToRight
@@ -3725,6 +3740,10 @@ id menu_reports
 id menu_settings
 id menu_subtitle
 id message
+id message_input
+id message_text
+id message_time
+id messages_recycler_view
 id meta_emoji
 id meta_label
 id meta_value
@@ -3827,6 +3846,8 @@ id parent
 id parentPanel
 id parentRelative
 id parent_matrix
+id participant_avatar
+id participant_name
 id password_edit_text
 id password_layout
 id password_toggle
@@ -3906,6 +3927,7 @@ id see_all_recent
 id select_dialog_listview
 id selected
 id selection_type
+id send_button
 id share_button
 id sharedValueSet
 id sharedValueUnset
@@ -4172,9 +4194,11 @@ layout browser_actions_context_menu_row
 layout card_admin_claim
 layout card_admin_report
 layout card_admin_user
+layout card_conversation
 layout card_item_compact
 layout card_item_match
 layout card_item_wide
+layout card_message_sent
 layout card_my_report
 layout custom_dialog
 layout design_bottom_navigation_item
@@ -4197,9 +4221,11 @@ layout fragment_admin_claims_tab
 layout fragment_admin_dashboard_tab
 layout fragment_admin_reports_tab
 layout fragment_admin_users_tab
+layout fragment_chat
 layout fragment_claim_item
 layout fragment_claim_status
 layout fragment_home
+layout fragment_inbox
 layout fragment_item_details
 layout fragment_login
 layout fragment_my_reports

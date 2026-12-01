@@ -10,6 +10,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.findit.app.R
 import com.findit.app.databinding.ItemNotificationBinding
 import com.findit.app.domain.model.AppNotification
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class NotificationsAdapter(
     private val onClick: (AppNotification) -> Unit
@@ -29,7 +32,14 @@ class NotificationsAdapter(
             binding.root.setOnClickListener { onClick(notif) }
             binding.notifTitle.text = notif.title
             binding.notifMessage.text = notif.message
-            binding.notifTime.text = notif.time
+            binding.notifTime.text = notif.time.ifBlank {
+                if (notif.createdAt > 0L) {
+                    SimpleDateFormat("MMM d, h:mm a", Locale.getDefault())
+                        .format(Date(notif.createdAt))
+                } else {
+                    ""
+                }
+            }
             binding.unreadIndicator.isVisible = !notif.read
             
             val context = binding.root.context
@@ -40,10 +50,10 @@ class NotificationsAdapter(
             }
 
             val (emoji, bg) = when (notif.type) {
-                "match" -> "💡" to R.color.violet_100
-                "claim" -> "🏷️" to R.color.amber_100
-                "approved" -> "✔️" to R.color.green_100
-                "rejected" -> "✖" to R.color.red_100
+                "match", "NEW_MESSAGE" -> "💬" to R.color.violet_100
+                "claim", "CLAIM_SUBMITTED" -> "🏷️" to R.color.amber_100
+                "approved", "APPROVED" -> "✔️" to R.color.green_100
+                "rejected", "REJECTED" -> "✖" to R.color.red_100
                 else -> "ℹ️" to R.color.blue_100
             }
 

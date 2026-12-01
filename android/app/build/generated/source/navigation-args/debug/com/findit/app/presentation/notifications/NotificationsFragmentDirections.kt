@@ -1,6 +1,7 @@
 package com.findit.app.presentation.notifications
 
 import android.os.Bundle
+import androidx.navigation.ActionOnlyNavDirections
 import androidx.navigation.NavDirections
 import com.findit.app.NavGraphDirections
 import com.findit.app.R
@@ -24,6 +25,9 @@ public class NotificationsFragmentDirections private constructor() {
   public companion object {
     public fun actionNotificationsFragmentToItemDetailsFragment(itemId: String): NavDirections =
         ActionNotificationsFragmentToItemDetailsFragment(itemId)
+
+    public fun actionNotificationsFragmentToChatFragment(): NavDirections =
+        ActionOnlyNavDirections(R.id.action_notificationsFragment_to_chatFragment)
 
     public fun actionGlobalHome(): NavDirections = NavGraphDirections.actionGlobalHome()
 

@@ -34,14 +34,20 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        binding.floatingInboxFab.setOnClickListener {
+            navController.navigate(R.id.inboxFragment)
+        }
+
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            bottomNavigation()?.visibility =
-                if (destination.id in bottomNavigationDestinations) View.VISIBLE else View.GONE
+            val showNav = destination.id in bottomNavigationDestinations
+            bottomNavigation()?.visibility = if (showNav) View.VISIBLE else View.GONE
+            binding.floatingInboxFab.visibility = if (showNav && destination.id != R.id.inboxFragment) View.VISIBLE else View.GONE
             updateSelectedItem(destination.id)
         }
         navController.currentDestination?.id?.let { destinationId ->
-            bottomNavigation()?.visibility =
-                if (destinationId in bottomNavigationDestinations) View.VISIBLE else View.GONE
+            val showNav = destinationId in bottomNavigationDestinations
+            bottomNavigation()?.visibility = if (showNav) View.VISIBLE else View.GONE
+            binding.floatingInboxFab.visibility = if (showNav && destinationId != R.id.inboxFragment) View.VISIBLE else View.GONE
             updateSelectedItem(destinationId)
         }
     }

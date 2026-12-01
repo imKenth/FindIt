@@ -2,8 +2,10 @@ package com.findit.app.di
 
 import com.findit.app.data.repository.AuthRepository
 import com.findit.app.data.repository.FirebaseAuthRepositoryImpl
+import com.findit.app.data.repository.FirestoreMessagingRepositoryImpl
 import com.findit.app.data.repository.FirestoreRepositoryImpl
 import com.findit.app.data.repository.ItemRepository
+import com.findit.app.data.repository.MessagingRepository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -27,5 +29,12 @@ object AppModule {
     
     val itemRepository: ItemRepository by lazy {
         FirestoreRepositoryImpl(firestore)
+    }
+
+    val messagingRepository: MessagingRepository by lazy {
+        FirestoreMessagingRepositoryImpl(
+            firestore = firestore,
+            auth = firebaseAuth
+        )
     }
 }

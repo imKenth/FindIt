@@ -14,7 +14,10 @@ local.properties
 !firestore.indexes.json
 !firebase-tests/package.json
 !firebase-tests/package-lock.json
+!functions/package.json
+!functions/package-lock.json
 firebase-tests/node_modules/
+functions/node_modules/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
