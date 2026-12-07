@@ -259,14 +259,7 @@
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:gravity="center"
-                            android:text="Sign in with admin@school.edu to open the Admin Panel"
-                            android:textColor="@color/amber_700"
-                            android:textSize="12sp" />
+                        <!-- Admin panel access removed; use Firebase custom claims for authorization -->
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

@@ -160,10 +160,20 @@ class FirebaseAuthRepositoryImpl(
     }
 
     override suspend fun isCurrentUserAdmin(): Boolean {
+        // Deprecated: use isCurrentUserAdminFromClaims() which reads from the
+        // ID token claims set by a trusted backend. This method exists for
+        // backward compatibility but should not be used for new authorization
+        // decisions. The Firestore rules are the source of truth for admin
+        // authorization.
+        return isCurrentUserAdminFromClaims()
+    }
+
+    override suspend fun isCurrentUserAdminFromClaims(): Boolean {
         val user = firebaseAuth.currentUser ?: return false
         return try {
             val token = user.getIdToken(false).await()
-            AuthEmailPolicy.hasAdminClaim(token.claims)
+            @Suppress("UNCHECKED_CAST")
+            token.claims["admin"] == true
         } catch (e: Exception) {
             false
         }

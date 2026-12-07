@@ -2,7 +2,6 @@ package com.findit.app.data.repository
 
 import android.net.Uri
 import com.findit.app.FindItApplication
-import com.findit.app.data.remote.MockData
 import com.findit.app.domain.model.Item
 import com.findit.app.domain.model.ItemStatus
 import com.findit.app.domain.model.ItemType
@@ -31,27 +30,24 @@ class FirestoreRepositoryImpl(
         return try {
             itemsCollection.snapshots().map { snapshot ->
                 val remoteItems = snapshot.toObjects(Item::class.java)
-                (remoteItems + MockData.items)
-                    .distinctBy { it.id }
-                    .sortedByDescending { it.effectiveDateMillis() ?: Long.MIN_VALUE }
+                remoteItems.sortedByDescending { it.effectiveDateMillis() ?: Long.MIN_VALUE }
             }.catch {
-                emit(MockData.items)
+                emit(emptyList())
             }
         } catch (e: Exception) {
-            flowOf(MockData.items)
+            flowOf(emptyList())
         }
     }
 
     override fun getItemById(id: String): Flow<Item?> {
-        val local = MockData.items.find { it.id == id }
         return try {
             itemsCollection.document(id).snapshots().map { snapshot ->
-                snapshot.toObject(Item::class.java) ?: local
+                snapshot.toObject(Item::class.java)
             }.catch {
-                emit(local)
+                emit(null)
             }
         } catch (e: Exception) {
-            flowOf(local)
+            flowOf(null)
         }
     }
 
@@ -85,21 +81,37 @@ class FirestoreRepositoryImpl(
     override suspend fun reportItem(item: Item) {
         val user = FirebaseAuth.getInstance().currentUser
             ?: throw IllegalStateException("You must be signed in to report an item.")
-        val email = user.email?.takeIf(String::isNotBlank)
+        user.reload().await()
+        val refreshedUser = FirebaseAuth.getInstance().currentUser ?: user
+        refreshedUser.getIdToken(true).await()
+        val email = refreshedUser.email?.takeIf(String::isNotBlank)
             ?: throw IllegalStateException("Your account does not have an email address.")
 
         // Ownership is derived from the authenticated token, never from
         // caller-supplied values, so a report cannot be created for someone else.
         val securedItem = item.copy(
+            reportedBy = if (item.reportedBy.isBlank()) refreshedUser.displayName ?: email.substringBefore("@") else item.reportedBy,
             reportedById = email,
-            reportedByUid = user.uid
+            reportedByUid = refreshedUser.uid
         )
 
-        if (securedItem.id.isNotEmpty()) {
-            itemsCollection.document(securedItem.id).set(securedItem).await()
+        val batch = firestore.batch()
+        val itemRef = if (securedItem.id.isNotEmpty()) {
+            itemsCollection.document(securedItem.id)
         } else {
-            itemsCollection.add(securedItem).await()
+            itemsCollection.document()
         }
+
+        batch.set(itemRef, securedItem)
+
+        // Initialize private details subcollection
+        val privateDetailsRef = itemRef.collection("private").document("details")
+        batch.set(privateDetailsRef, mapOf(
+            "itemId" to itemRef.id,
+            "reporterUid" to user.uid
+        ))
+
+        batch.commit().await()
     }
 
     override suspend fun uploadItemImage(itemId: String, imageUri: Uri): String {

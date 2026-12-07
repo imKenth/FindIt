@@ -3500,6 +3500,11 @@ id chronometer
 id circle_center
 id claimItemFragment
 id claimStatusFragment
+id claim_answers_card
+id claim_answers_characteristics
+id claim_answers_identifying
+id claim_answers_ownership
+id claim_answers_submitted
 id claim_button
 id claim_detail
 id claim_reason_text

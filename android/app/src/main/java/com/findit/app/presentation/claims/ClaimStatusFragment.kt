@@ -13,7 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.findit.app.databinding.FragmentClaimStatusBinding
+import com.findit.app.di.AppModule
 import com.findit.app.presentation.common.ItemDetailsViewModel
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
 class ClaimStatusFragment : Fragment() {
@@ -25,10 +27,12 @@ class ClaimStatusFragment : Fragment() {
         object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 @Suppress("UNCHECKED_CAST")
-                return ItemDetailsViewModel(com.findit.app.di.AppModule.itemRepository) as T
+                return ItemDetailsViewModel(AppModule.itemRepository) as T
             }
         }
     }
+
+    private val messagingRepository = AppModule.messagingRepository
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -65,8 +69,21 @@ class ClaimStatusFragment : Fragment() {
                     if (item != null) {
                         binding.itemNameText.text = item.name
                         binding.itemLocationText.text = "${item.location} • ${item.date}"
-                        binding.claimReasonText.text = item.description
                         binding.claimStatusBadge.text = item.status.name
+
+                        // Fetch the actual claim reason submitted by the claimant if activeClaimId exists
+                        var reasonText = item.description
+                        if (item.activeClaimId.isNotBlank()) {
+                            try {
+                                val claim = messagingRepository.observeClaim(item.activeClaimId).firstOrNull()
+                                if (claim != null && claim.reason.isNotBlank()) {
+                                    reasonText = claim.reason
+                                }
+                            } catch (_: Exception) {
+                                // Fall back to item description if query fails
+                            }
+                        }
+                        binding.claimReasonText.text = reasonText
                     }
                 }
             }

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.findit.app.ItemMatcherTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-01T07:25:56" hostname="schawarzhase-VivoBook-ASUSLaptop-M1403QA-M1403QA" time="0.023">
+<testsuite name="com.findit.app.ItemMatcherTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-07T04:44:07" hostname="schawarzhase-VivoBook-ASUSLaptop-M1403QA-M1403QA" time="0.035">
   <properties/>
-  <testcase name="resolvedClaimedAndPendingReportsAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.011"/>
+  <testcase name="resolvedClaimedAndPendingReportsAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.017"/>
   <testcase name="closerDatesRankAboveDistantDates" classname="com.findit.app.ItemMatcherTest" time="0.002"/>
   <testcase name="differentCategoriesArePenalizedAndUnrelatedCategoriesAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
-  <testcase name="sameUserReportsCanBeExcluded" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
+  <testcase name="sameUserReportsCanBeExcluded" classname="com.findit.app.ItemMatcherTest" time="0.002"/>
   <testcase name="missingOptionalInformationIsHandledGracefully" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
-  <testcase name="legacyFreeTextDatesAreStillRanked" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
+  <testcase name="legacyFreeTextDatesAreStillRanked" classname="com.findit.app.ItemMatcherTest" time="0.003"/>
   <testcase name="thresholdAndLimitAreConfigurable" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
-  <testcase name="unrelatedItemsAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
+  <testcase name="unrelatedItemsAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
   <testcase name="exactMatchRanksAboveWeakerCandidates" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
   <testcase name="lostToLostAndFoundToFoundComparisonsAreExcluded" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
   <testcase name="differentWordingStillProducesAUsefulMatch" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
-  <testcase name="customWeightsChangeTheRanking" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
-  <testcase name="similarDescriptionsRankAboveUnrelatedDescriptions" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
+  <testcase name="customWeightsChangeTheRanking" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
+  <testcase name="similarDescriptionsRankAboveUnrelatedDescriptions" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
   <testcase name="dateMillisTakesPrecedenceOverLegacyText" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
   <testcase name="duplicateCandidatesAreReturnedOnlyOnce" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
   <testcase name="nearbyLocationsRankAboveDistantLocations" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
   <testcase name="differentBrandsRankLowerThanMatchingBrands" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
-  <testcase name="differentColorsRankLowerThanMatchingColors" classname="com.findit.app.ItemMatcherTest" time="0.0"/>
+  <testcase name="differentColorsRankLowerThanMatchingColors" classname="com.findit.app.ItemMatcherTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -19,6 +19,12 @@ interface AuthRepository {
     suspend fun updateGoogleProfile(name: String, photoUrl: String?): Result<Unit>
     suspend fun updateProfilePhoto(uri: Uri, contentResolver: ContentResolver): Result<String>
     suspend fun isCurrentUserAdmin(): Boolean
+    /**
+     * Returns whether the current user's token contains the admin custom claim.
+     * This is the recommended method; it reads the claim from the ID token,
+     * which was set by a trusted backend (Admin SDK), not from client-supplied email.
+     */
+    suspend fun isCurrentUserAdminFromClaims(): Boolean
     suspend fun signOut()
 }
 
@@ -39,7 +45,8 @@ object AuthEmailPolicy {
 
     /**
      * Administrators are identified by the trusted Firebase Auth custom claim
-     * set through the Admin SDK, never by an email address in client code.
+     * `admin` set to `true` by a trusted backend. Client code must never
+     * determine admin status from an email address.
      */
     fun hasAdminClaim(claims: Map<String, Any?>): Boolean =
         claims["admin"] == true
